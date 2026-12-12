@@ -1,0 +1,12 @@
+{
+  "initial": 0,
+  "instructions": [
+    ["dec", 1, 1, 2],
+    ["halt"],
+    ["inc", 1, 2]
+  ],
+  "cases": {
+    "halts": [0, 0],
+    "continues": [1, 0]
+  }
+}

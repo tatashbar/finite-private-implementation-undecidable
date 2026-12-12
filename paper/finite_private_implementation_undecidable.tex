@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+% finite_private_implementation_undecidable.tex -- "Finite Private Implementation Is Undecidable".
+% One flattened file; pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Finite Private Implementation Is Undecidable},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{fact}{Fact}
+
+\title{Finite Private Implementation Is Undecidable\\[0.6ex] \large A Fixed-Game Result for Partially Correlated Rationalizability}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 12 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Fix a finite game and ask whether a prescribed outcome under interim partially correlated rationalizability can be implemented exactly with finite private signals that are independent conditional on the payoff state. We show that this question is undecidable for one fixed rational two-player supermodular game with a uniform prior; only the target varies. A target is a rational law of the payoff state and the two terminal rationalizable action sets. Every target in the family used has an exact countable conditionally independent implementation, and free public disclosure before the private draws does not change which targets have a finite one. Within the family, the set of targets with a finite implementation is recursively enumerable and complete for the recursively enumerable sets under many-one reductions. This rests on one quoted fact: a fixed universal two-counter program whose set of halting inputs \((n,0)\) is complete in this sense. Every target in the family nevertheless has effectively constructible finite approximations with \(|D|+O(\log(1/\epsilon))\) labels per player at total variation \(\epsilon\), where \(|D|\) is a constant of the fixed game. The proof uses rationalizability to force posterior vectors to satisfy moment conditions and to require a positive-mass successor along a prescribed polynomial relation. The target pins the initial point of an orbit, and the number of required posterior atoms is finite exactly when the fixed universal counter machine halts on the input encoded in the target.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; interim partially correlated rationalizability; conditionally independent signals; finite signal structures; undecidability; counter machines; supermodular games.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}
+In information design it is natural to ask whether an outcome obtainable with arbitrary private signals can be obtained with finite alphabets. A positive answer for each outcome does not provide an alphabet bound from the payoff table. A negative answer for one outcome does not show that a designer cannot decide which outcomes require infinitely many labels. We show that the decision problem itself is undecidable, even when the game, the prior, and the form of the experiment are fixed.
+
+We study two-player interim partially correlated rationalizability (IPCR), called interim independent rationalizability in this two-player setting \cite{EP,Tang}. A type can use a conjecture that varies with the rival's type but cannot make the rival behave differently in two states solely by conditioning on nature. The actual experiment is also required to draw the two messages independently conditional on the payoff state. These are distinct restrictions. The prescribed outcome is the joint law of the payoff state and the two terminal rationalizable action sets. It is not a Nash equilibrium payoff or a selected pair of actions.
+
+Our main result, Theorem~\ref{thm:main}, keeps a rational supermodular game and a uniform prior fixed. The target varies only through the joint law of which of two action sets survives for each player. Every target used in the proof is exactly implementable with countably many messages. A target has a finite independent implementation exactly when a fixed universal two-counter program halts on the input encoded in the target. With one quoted fact on such programs (Section~\ref{sec:fact}), deciding which targets have a finite implementation is therefore as hard as the halting problem, in the precise sense of completeness for the recursively enumerable sets under many-one reductions. An arbitrary public announcement before the private draws does not help. The impossibility concerns exact recognition: a bounded simulation gives finite approximations to any prescribed accuracy on the entire family.
+
+The construction uses two observations. First, when a player's action set contains several payoff-independent comparisons, their simultaneous survival can enforce exact Bayesian moment restrictions. Other adjacent comparisons make the posterior a point on a polynomial curve or surface. Second, an interior action can survive only when two incentive differences vanish under a \emph{single} state-blind rival conjecture. Their difference is the expectation of a nonnegative polynomial. A positive funding requirement then forces the rival's posterior law to place mass on the zero set of that polynomial. The designer is free to choose the experiment. The proof uses the target itself to pin a starting point and makes every experiment contain its legally required successors. A separate grid of harmless posterior types absorbs the moment corrections, so the payoff table and prior need not depend on the initial point or on the result of the computation. In the game constructed, a player's payoff depends on the rival only through bits that are payoff-neutral for the rival, so elimination ends after one stage (Lemma~\ref{lem:onestage}); no argument about limits of the elimination process is needed.
+
+All statements are proved in the text except the universality fact of Section~\ref{sec:fact}, which is quoted with its sources, and the standard results of logic and convex analysis named where they are used.
+
+\paragraph{Related work.}
+The distinction between IPCR and interim correlated rationalizability (ICR) comes from the conjectures, not from a payoff perturbation. Under ICR a conjecture can also condition directly on the payoff state \cite{DFM}; the polynomial comparison below then need not use a common rival forecast across the physical states. Ely and Peski \cite{EP} characterize the belief hierarchies needed for the two-player concept; Tang \cite{Tang} develops the version with many players. Gossner and Veiel \cite{GV} give direct representations of ICR hierarchies and show that finite type spaces are dense in terminal ICR outcome distributions. Morris, Oyama, and Takahashi \cite{MOT} characterize smallest-equilibrium implementation in binary-action supermodular games, a different information-design problem.
+
+The companion text \emph{Finite Recoding of Private Signals} \cite{AtSignals} proves that every experiment has a finite local recoding that preserves each type's terminal ICR set, and gives a four-state supermodular example in which no finite local recoding of a given conditionally independent experiment preserves the terminal IPCR sets. Its recoding keeps conditional product representations, so under ICR every target with a conditionally independent implementation also has a finite one, and the question studied here has no content for ICR. The recoding does not carry over to IPCR for a structural reason. Under ICR the strict deletion test of the companion takes the minimum over rival actions separately at each pair of payoff state and rival type, so it is linear in a type's belief, and pooling labels averages the deletion and survival inequalities. Under IPCR the minimum is taken over functions of the rival's label alone; the test becomes a sum over rival labels of minima of linear functions of the posterior, hence concave in it. Pooling own types keeps deletions but can destroy survival, and pooling rival labels can move a required atom off the zero set of the polynomial used below. The companion's example concerns a given experiment. Here the designer may replace the entire experiment, and within conditional independence no redesign removes the obstruction. This answers, for conditionally independent signals, the last open question of \cite{AtSignals}, on exact finite redesign under partially correlated rationalizability; with hidden correlation the question remains open (Section~\ref{sec:example}).
+
+Neighbouring problems in least-equilibrium implementation are decidable, some of them efficiently. In binary-action supermodular games, exact finite implementability with correlated private messages is decided in time polynomial in the explicit payoff table \cite{AtFinite}. With conditionally independent messages, one favourable state with constant gains and adverse states with pure costs, exact full adoption is decided by a linear program with two players and is NP-complete for every fixed number of players from three on \cite{AtLimits}; for gains that are sums of pairwise effects, deciding whether a deterministic statewise target can be implemented with conditionally independent messages is strongly NP-hard \cite{Frontier}. In some two-player games a target that finite independent designs approach is reached by no independent design \cite{Limit}; here the targets are reached exactly by countable independent designs. These results concern binary actions and the least equilibrium, so they do not conflict with the present one, which uses many actions and rationalizability.
+
+Undecidability of a question about finite versus limiting resources is known in other fields. Slofstra \cite{Slofstra} shows that it is undecidable whether a linear system nonlocal game has a perfect finite-dimensional strategy, and Fu, Miller, and Slofstra \cite{FMS} show that membership is undecidable for quantum correlations of fixed size, with only the target correlation varying, as our target varies in a fixed game. Rote \cite{Rote} shows that emptiness of probabilistic finite automata is undecidable already for one fixed automaton whose initial distribution is the only input. Simulating machines by piecewise affine maps on low-dimensional coordinates goes back to Koiran, Cosnard, and Garzon \cite{KCG}; Blondel and Tsitsiklis \cite{BT} survey related undecidability results in systems and control.
+
+We reduce from a fixed universal two-counter program. The universality of two-counter machines is due to Minsky \cite{Minsky61,Minsky67}; an explicit universal program is given in Ivanov's thesis \cite[Section~5.2 and Appendix]{Ivanov}, and Daviaud, Guillon, and Merlet \cite[extended version, Section~5]{DGM} use such a program in the form needed here, with the program fixed and only one initial counter varying. The instruction set matters: Dudenhefner \cite{Dud} shows that halting is decidable for reversible two-counter machines whose only conditional jump is on a successful decrement, and recalls that Minsky's original two-register program machines have a decidable halting problem. Our programs test for zero with separate zero and nonzero continuations, the model of \cite{DGM,Ivanov}. In our construction the counter machine is a mathematical representation of posterior requirements, not a dynamic game. The strategic game has one simultaneous move and finitely many states and actions.
+
+\section{The decision problem}
+\label{sec:model}
+There are two players, a finite physical state space \(\Theta\), a rational prior, and a finite rational payoff table \(u_i(a_i,a_j,\theta)\). A private experiment consists of two standard Borel label spaces \(L_1,L_2\) and, for each state \(\theta\), a probability law of the pair of labels. \emph{Conditional independence} means that this law is a product \(f_1(\cdot\mid\theta)\otimes f_2(\cdot\mid\theta)\). An experiment is finite (countable) if both label spaces are finite (countable). Public disclosure, when allowed, is a common observation \(P\) in a standard Borel space, drawn before the private labels; the joint law of \((\theta,P)\) is arbitrary, and conditional on \((\theta,P)\) the private labels are independent. The type of player \(i\) is then \(\tau_i=(P,\ell_i)\); without disclosure it is \(\tau_i=\ell_i\). With disclosure the experiment has \emph{finite private alphabets branch by branch} if for almost every value \(p\) of \(P\) the conditional laws of both labels given \((\theta,p)\) have finite support.
+
+At a type \(\tau_i\), a conjecture is a measurable kernel \(\sigma\) from the rival's types to probability laws on \(A_j\). It may differ from one own type to another, but it cannot use the state apart from what the rival's type conveys. Set \(S_i^0(\tau_i)=A_i\). At stage \(k+1\), \(S_i^{k+1}(\tau_i)\) is the set of actions \(a_i\) that maximize, over all own actions, the expected payoff under the type's posterior on \((\theta,\tau_j)\) and some conjecture \(\sigma\) with \(\sigma(\tau_j)\) supported on \(S_j^k(\tau_j)\). The terminal sets are \(S_i^\infty=\bigcap_k S_i^k\). An experiment \emph{implements} a target, a law of \((\theta,S_1^\infty,S_2^\infty)\), if the induced joint law equals it. For finite and countable label spaces every map \(\tau_i\mapsto S_i^k(\tau_i)\) is measurable; for general standard Borel spaces, in particular for an atomless public signal, we include measurability of these maps in the definition of an implementation. Below, general label spaces occur only through a public signal, and within almost every branch the private alphabets are finite. In a finite experiment the iteration is an ordinary finite elimination process. A rational target is one with finitely many rational entries.
+
+For two laws \(P,Q\) on a finite set, the total variation distance is \(\sup_A|P(A)-Q(A)|\).
+
+\begin{theorem}
+\label{thm:main}
+There exist a fixed finite rational two-player supermodular game with a uniform prior and a family \((\tau_n)_{n\in\mathbb N}\) of rational target laws of \((\theta,S_1^\infty,S_2^\infty)\) such that \(n\mapsto\tau_n\) is computable and injective, the set \(\{\tau_n\}\) is decidable and \(n\) is computable from \(\tau_n\), and the following hold, where \(U\) is the program of the Fact in Section~\ref{sec:fact}:
+\begin{enumerate}
+\item Every \(\tau_n\) has an exact countable conditionally independent private implementation whose label probabilities in every state are computable to any prescribed precision, uniformly in \(n\).
+\item \(\tau_n\) has an exact finite conditionally independent private implementation if and only if \(U\) halts from counters \((n,0)\). Consequently the set of family members with such an implementation is recursively enumerable and complete for the recursively enumerable sets under many-one reductions; in particular it is undecidable.
+\item Free public disclosure does not change this answer. If \(U\) does not halt from \((n,0)\), no implementation of \(\tau_n\) with a public signal on any standard Borel space has finite private alphabets branch by branch; if it halts, a finite implementation without disclosure exists.
+\item There is a constant \(c\), depending only on the game, such that for every \(n\) and every \(\epsilon\in(0,1)\) a finite conditionally independent experiment with at most \(|D|+c+\log_2(1/\epsilon)\) labels per player, computable from \((n,\epsilon)\), induces a law of \((\theta,S_1^\infty,S_2^\infty)\) within total variation \(\epsilon\) of \(\tau_n\). Here \(|D|\) is the size of a fixed grid of the game (Section~\ref{sec:moments}).
+\end{enumerate}
+In particular no total computable function of the rational target bounds, for every family member with a finite implementation, the alphabet sizes of some finite implementation.
+\end{theorem}
+
+Parts~1 and~4, the equivalence in part~2 and part~3 do not depend on the Fact; only the completeness and undecidability statements do. The hardness proof is an effective reduction, not a polynomial-time reduction; the rational target entries may require large denominators, which has no bearing on undecidability. No claim is made that every rational terminal law of the fixed game is countably implementable; this holds for the targets of the family, and membership in the family is decidable, so the decision problem is not a promise problem.
+
+\section{From payoff tables to posterior constraints}
+\label{sec:compiler}
+We first give a construction on five posterior parameters. Let \(h(x,y)\) be a rational polynomial nonnegative on \([0,1]^5\times[0,1]^5\), and let \(0<\rho\le1\) be rational. Write \(x=(q,a,b,t,u)\), and use \(y\) for the analogous vector of the other player; the coordinates are the program code, the two counters, the clock and the marker. For \(k=1,\ldots,5\) let \(e_k\) be the \(k\)-th unit exponent vector, so that \(e_4\) and \(e_5\) belong to the clock and the marker. Let \(I=\{0,\ldots,R\}^5\) for some \(R\ge2\) large enough for the exponents of \(h\) in each argument. For each \(\alpha\in I\) let \(M_\alpha>0\) be rational, with \(M_0=1\). The construction will specify these moments. Physical states are pairs \((\alpha,\beta)\in I^2\) with the uniform prior. Use the multi-index notation \(x^\alpha=\prod_k x_k^{\alpha_k}\), with \(0^0=1\).
+
+Every player has an ordered test coordinate \(T\in\{0,1,2\}\), five ordered calibration coordinates, one ordered tie coordinate, a marker bit \(m\), and six payoff-neutral broadcast bits \(b_*,z_1,\ldots,z_5\). The own action space is the product of these finite chains and bits. We describe the payoff table for player~1. In state \((\alpha,\beta)\) player~2 receives the payoffs that player~1 receives in state \((\beta,\alpha)\), with player~1's bits as the rival bits; so player~2's polynomial is \(h(y,x)\), with its own parameter first. The table is additive across own coordinates, with the payoff at the bottom of each coordinate normalized to zero. Each chain is described by its list of adjacent gains: the payoff of level \(\ell\) is the sum of the first \(\ell\) gains.
+
+\paragraph{Tie coordinate.}
+For each \((\alpha,\beta)\) with \(\beta\ne0\) include one adjacent gain
+\[
+ 1_{\{\theta=(\alpha,\beta)\}}-1_{\{\theta=(\alpha,0)\}} .
+\]
+The chain lists these gains in any fixed order. All its levels can survive only if its expected payoff is constant across levels, because the comparisons are independent of rival actions. This forces player~1's posterior equalities within rows. Player~2's version forces equalities within columns.
+
+\paragraph{Calibration coordinates.}
+For every \(\alpha\) with \(\alpha+e_k\in I\), define the adjacent gain expression
+\[
+ L^k_\alpha=M_\alpha\,1_{\{\theta=(\alpha,0)\}}z_{\mathrm{rival},k}
+              -M_{\alpha+e_k}\,1_{\{\theta=(\alpha+e_k,0)\}} .
+\]
+The \(k\)-th chain contains the triple of adjacent gains \(L^k_0,L^k_\alpha,L^k_0\) for every such \(\alpha\), in a fixed order. The two occurrences of \(L^k_0\) bracket the tested gain; this matters because different chain levels can be rationalized by different conjectures.
+
+\paragraph{Test coordinate.}
+Expand \(h=\sum_{\alpha,\beta}h_{\alpha\beta}x^\alpha y^\beta\) and write
+\[
+ W(x,y)=1+\sum_{\alpha,\beta}(-h_{\alpha\beta})_+x^\alpha y^\beta .
+\]
+Let \(w_{\alpha\beta}\) be its coefficients. In state \((\alpha,\beta)\) the first and second adjacent gains of \(T\) are
+\[
+ \begin{split}
+ d_1&=M_\alpha M_\beta w_{\alpha\beta}\,b_{*,\mathrm{rival}}-C_{\alpha\beta},\\
+ d_2&=M_\alpha M_\beta (w_{\alpha\beta}+h_{\alpha\beta})\,b_{*,\mathrm{rival}}-C_{\alpha\beta},\\
+ C_{\alpha\beta}&=\rho M_{e_4}\,1_{\{(\alpha,\beta)=(e_4,0)\}} .
+ \end{split}
+\]
+The marker's gain from choosing one instead of zero is
+\[
+ M_{e_5}\,1_{\{\theta=(e_5,0)\}}-\tfrac12\,1_{\{\theta=(0,0)\}} .
+\]
+The broadcast bits have no direct payoff of their own.
+
+\paragraph{Supermodularity.}
+Order each own chain and bit, and order actions by the product order. Payoffs are additive across own coordinates, hence modular, and so supermodular, in the own action. Every adjacent gain is nondecreasing in the rival's action: its coefficients on rival bits are \(M_\alpha 1_{\{\theta=(\alpha,0)\}}\ge0\), \(M_\alpha M_\beta w_{\alpha\beta}\ge0\) and \(M_\alpha M_\beta(w_{\alpha\beta}+h_{\alpha\beta})\ge0\), since \(w_{\alpha\beta}+h_{\alpha\beta}=1_{\{\alpha=\beta=0\}}+(h_{\alpha\beta})_+\). As a difference of payoffs between two ordered own actions is a sum of adjacent gains, the game has increasing differences in own and rival actions. The table is finite and rational.
+
+\begin{lemma}[One stage]
+\label{lem:onestage}
+In this game, for every experiment, with or without public disclosure, \(S_i^k=S_i^1\) for both players and all \(k\ge1\). Hence \(S_i^\infty=S_i^1\): an action is terminal at a type if and only if it is a best reply there to some conjecture.
+\end{lemma}
+
+\begin{proof}
+A player's payoff depends on the rival's action only through the rival's broadcast bits, which do not enter the rival's own payoff. If \(a_j\in S_j^1(\tau_j)\), every action that differs from \(a_j\) only in broadcast bits is a best reply to the same conjecture, so it also lies in \(S_j^1(\tau_j)\), which is nonempty. Choose for each rival type the least element \(s(\tau_j)\) of \(S_j^1(\tau_j)\) in a fixed order of \(A_j\); this is measurable. Given any conjecture \(\sigma\), let \(\sigma'(\tau_j)\) put on the action obtained from \(s(\tau_j)\) by replacing its broadcast bits with a vector \(v\) the probability that \(\sigma(\tau_j)\) gives to bit vector \(v\). Then \(\sigma'\) is supported on \(S_j^1\) and gives every own action the same expected payoff as \(\sigma\). So the best replies at stage~2 are those at stage~1, and induction gives the claim.
+\end{proof}
+
+Let \(F_m\) denote the set of all actions with the marker equal to \(m\), with all levels of every other coordinate allowed. For targets supported on \(F_0,F_1\) for each player, the following constraints are necessary for any independent design, no matter how its observed labels are chosen.
+
+\begin{lemma}[Posterior and successor constraints]
+\label{lem:moments}
+\emph{(a) Necessity.} Take a conditionally independent experiment with countable label sets and the uniform prior, in which every label of positive probability has terminal set \(F_0\) or \(F_1\), for both players. Then every positive label \(\ell_1\) of player~1 has a parameter \(x(\ell_1)\in[0,1]^5\) and a number \(a_0(\ell_1)>0\) with
+\begin{equation}
+\Pr(\theta=(\alpha,\beta)\mid\ell_1)=a_0(\ell_1)\,x(\ell_1)^\alpha/M_\alpha\qquad\text{for all }(\alpha,\beta)\in I^2 .
+\label{eq:posterior}
+\end{equation}
+Let \(\mu_1\) be the law of \(x(\ell_1)\) when \(\ell_1\) is drawn from its law in state \((0,0)\); its moments are \(M_\alpha\), \(\alpha\in I\), and the label law in state \((\alpha,\beta)\) has density \(x(\ell_1)^\alpha/M_\alpha\) with respect to the label law in state \((0,0)\). The same holds for player~2 with \(y^\beta/M_\beta\) and a law \(\mu_2\). The terminal set is \(F_1\) when \(u>1/2\) and \(F_0\) when \(u<1/2\), and \(u\ne1/2\). If \(t>0\) at a positive label of player~1, then \(\mu_2(\{y\in[0,1]^5:h(x,y)=0\})>0\); symmetrically for player~2.
+
+\emph{(b) Sufficiency.} Conversely, take two laws \(\mu_1,\mu_2\) on \([0,1]^5\) with countable support, moments \(M_\alpha\) for all \(\alpha\in I\), and no mass on \(\{u=1/2\}\). Use the support points as labels, with \(\Pr(\ell_1=x\mid\theta=(\alpha,\beta))=\mu_1(\{x\})x^\alpha/M_\alpha\) and \(\Pr(\ell_2=y\mid\theta=(\alpha,\beta))=\mu_2(\{y\})y^\beta/M_\beta\), independent given \(\theta\). Suppose that for every support point \(x\) of \(\mu_1\) with \(t>0\) there is a support point \(y\) of \(\mu_2\) with \(h(x,y)=0\) and \(\mu_2(\{y\})\ge\rho t\), and symmetrically with \(h(y,x)=0\) for player~2. Then the terminal set at every label is \(F_1\) if \(u>1/2\) and \(F_0\) if \(u<1/2\). In particular player~1's marker is one in state \((\alpha,\beta)\) with probability \(\int1_{\{u>1/2\}}x^\alpha/M_\alpha\,d\mu_1\), and the two markers are independent given the state.
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} By Lemma~\ref{lem:onestage} every action in the terminal set is a best reply to some conjecture. Fix a positive label \(\ell_1\). All tie levels are terminal. The tie payoff does not depend on the rival and enters additively, so each tie level maximizes the expected tie payoff, and every adjacent tie gain has expectation zero: \(\Pr(\theta=(\alpha,\beta)\mid\ell_1)=\Pr(\theta=(\alpha,0)\mid\ell_1)\). For player~2 the same argument gives \(\Pr(\theta=(\alpha,\beta)\mid\ell_2)=\Pr(\theta=(0,\beta)\mid\ell_2)\). With the uniform prior, Bayes' rule then gives \(\Pr(\ell_2\mid\theta=(\alpha,0))=\Pr(\ell_2\mid\theta=(0,0))\) for every \(\alpha\): player~2's label law is the same on all states of the calibration strip \(\{(\alpha,0)\}\). Conditional independence ensures that additionally observing the own label does not change those state-specific rival laws. Thus for any own conjecture the expected rival broadcast \(z_{\mathrm{rival},k}\) on that strip is one scalar \(r_k\in[0,1]\). With \(a_\alpha=M_\alpha\,\Pr(\theta=(\alpha,0)\mid\ell_1)\), the expected calibration gains are \(a_\alpha r_k-a_{\alpha+e_k}\).
+
+A chain level \(\ell\) maximizes the expected chain payoff under a conjecture only if the \(\ell\)-th expected gain is nonnegative and the \((\ell+1)\)-th is nonpositive. First \(a_0>0\). If \(a_\alpha=0\) and \(a_{\alpha+e_k}>0\), the gain \(L^k_\alpha\) is strictly negative under every conjecture, so the level just after it in the triple is not a best reply. A zero at the origin would therefore force every \(a_\alpha=0\) by induction, which is impossible after applying the row ties, since the posterior sums to one. Let \(x_k=a_{e_k}/a_0\). The level just after the first \(L^k_0\) requires \(r_k\ge x_k\) for some \(r_k\le1\), so \(x_k\le1\). If \(a_\alpha>0\), the two intermediate levels in the triple require, for some \(r_k\) and some \(r'_k\),
+\[
+ r_k\ge x_k,\quad r_k\le a_{\alpha+e_k}/a_\alpha
+ \qquad\text{and}\qquad
+ r'_k\ge a_{\alpha+e_k}/a_\alpha,\quad r'_k\le x_k .
+\]
+Hence the two ratios coincide. If \(a_\alpha=0\), its successor coefficient is zero as just shown. Iterating \(a_{\alpha+e_k}=x_k a_\alpha\) gives \(a_\alpha=a_0x^\alpha\), and with the row ties this is \eqref{eq:posterior}, with \(a_0(\ell_1)=a_0>0\). By Bayes' rule with the uniform prior, the label law in state \((\alpha,\beta)\) has density \(\Pr(\theta=(\alpha,\beta)\mid\ell_1)/\Pr(\theta=(0,0)\mid\ell_1)=x^\alpha/M_\alpha\) relative to the label law in state \((0,0)\); since \(a_0>0\) at every positive label, no label is omitted from the latter. Since the label law in each state has total mass one, \(\int x^\alpha\,d\mu_1=M_\alpha\).
+
+Dividing the expected marker gain by \(a_0\) gives \(u-1/2\). If \(u\ne1/2\), flipping just the marker to the better value improves any action strictly, so by additivity no action with the other marker is a best reply. If \(u=1/2\), the marker does not affect the payoff, so with every terminal action its marker flip is terminal; then the terminal set is neither \(F_0\) nor \(F_1\), which is excluded.
+
+Now fix a positive label with parameter \(x\). An IPCR conjecture for the rival's test broadcast is one function \(\gamma(\ell_2)\in[0,1]\), the probability of \(b_*=1\), not a separate function in each state. By conditional independence and the density just derived for player~2, the probability of \(b_*=1\) in state \((\alpha,\beta)\) given \(\ell_1\) is \(\int\gamma\,y^\beta/M_\beta\) under player~2's label law in state \((0,0)\). Averaging \(\gamma\) over labels with the same \(y\) gives a measurable \(\gamma(y)\) without altering any relevant integral. Divide the two expected test gains by \(a_0\). By \eqref{eq:posterior} the resulting expressions are
+\begin{align}
+ G_1(x)&=\int W(x,y)\gamma(y)\,d\mu_2(y)-\rho t,\label{eq:test1}\\
+ G_2(x)&=G_1(x)+\int h(x,y)\gamma(y)\,d\mu_2(y).
+ \label{eq:test2}
+\end{align}
+For \(T=1\) to be a best reply, one conjecture must make \(G_1\ge0\ge G_2\). Since \(h\ge0\) on the cube and \(\mu_2\) lives on the cube, both bounds bind, so \(\int h\gamma\,d\mu_2=0\) and \(\int W\gamma\,d\mu_2=\rho t\). If \(t>0\), \(\gamma\) puts positive \(\mu_2\)-mass on a set on which \(h(x,\cdot)\) vanishes. This conclusion applies to both players; it does not depend on their beliefs being rational.
+
+\emph{(b)} The prescribed conditional laws are probability laws because \(\mu_i\) has moments \(M_\alpha\). At label \(x\) the posterior is \(\Pr(\theta=(\alpha,\beta)\mid x)=c\,x^\alpha/M_\alpha\) with \(c>0\), so the tie gains have expectation zero. Choose the conjecture in which, for every rival label, the bit \(z_{\mathrm{rival},k}\) equals one with probability \(x_k\in[0,1]\); then every expected calibration gain is \(c(x^\alpha x_k-x^{\alpha+e_k})=0\), so every calibration level is a best reply. For the test coordinate, with \(\gamma\) as in (a) the expected gains are \(c\) times \eqref{eq:test1} and \eqref{eq:test2}, with the reference law \(\mu_2\). For \(T=0\) use \(\gamma=0\), giving \(G_1=G_2=-\rho t\le0\). For \(T=2\) use \(\gamma=1\), for which \(G_2\ge G_1\ge0\) since \(W\ge1\) on the cube, \(h\ge0\) and \(\rho t\le1\). For \(T=1\) at positive clock, put \(\gamma=\rho t/(\mu_2(\{y\})W(x,y))\le1\) at the specified atom \(y\) and zero elsewhere; \eqref{eq:test1} and \eqref{eq:test2} are then zero. At zero clock \(\gamma=0\) gives \(G_1=G_2=0\). The conjectures for different coordinates concern different rival bits, so they can be combined into one conjecture by drawing the rival's bits independently with the required probabilities. By additivity, every action with marker \(1_{\{u>1/2\}}\) is a best reply to such a conjecture, and actions with the other marker are not best replies to any conjecture. By Lemma~\ref{lem:onestage} these are the terminal sets. The marker probability follows by summing the label probabilities over \(\{u>1/2\}\).
+\end{proof}
+
+\section{A fixed game encodes a halting question}
+\label{sec:halting}
+
+\subsection{The universality fact}
+\label{sec:fact}
+A two-counter program is a finite list of instructions of three kinds: \emph{increment} a specified counter and go to a specified instruction; \emph{test} a specified counter for zero, going to a specified zero continuation if it is zero and otherwise decrementing it and going to a specified nonzero continuation; and \emph{halt}. There is one initial instruction. The program halts from counters \((n_1,n_2)\) if its deterministic run from the initial instruction with these counters reaches a halt instruction.
+
+\begin{fact}[Fixed universal two-counter program]
+There is one fixed deterministic two-counter program \(U\) with the instruction set above and exactly one halt instruction, such that the set
+\[
+H_U=\{n\in\mathbb N:\ U\text{ halts from counters }(n,0)\}
+\]
+is complete for the recursively enumerable sets under many-one reductions.
+\end{fact}
+
+We quote this fact and do not prove it. Two-counter universality goes back to Minsky \cite{Minsky61}, \cite[Chapters~11 and~14]{Minsky67}, who simulates register machines, and through them Turing machines, by two counters with an effective exponential coding of configurations. Ivanov \cite[Section~5.2 and Appendix]{Ivanov} applies Minsky's simulation to Korec's weakly universal register machine \cite{Korec} and gives the full program of a two-register machine \(U_2\) with 112 zero-check-and-decrement instructions, 165 increment instructions and one final state; its instructions are of the three kinds above, its input is supplied in coded form in the first register with the second register zero, and it halts when it reaches the final state \cite[Section~2.2]{Ivanov}. Weak universality there means that a computable encoding of a machine and its input is passed to the universal machine \cite[Section~2.3]{Ivanov}. Daviaud, Guillon, and Merlet \cite[extended version, Section~5]{DGM} state the property in the form used here: there is an encoding \(\varphi\) of two-counter machines by positive integers such that the universal program halts from \((\varphi(M),0)\) if and only if \(M\) halts from \((0,0)\), and so halting of this fixed program on inputs \((n,0)\) is undecidable. They credit the program to Ivanov and give its size as 268 states; the thesis counts 278, including the final state.
+
+The sources do not state the completeness form; we derive it from the quoted facts by composing computable maps. The set \(H_U\) is recursively enumerable, since \(U\) can be run. Let \(X\) be an arbitrary recursively enumerable set. Minsky's construction is effective, so there is a computable map from \(m\) to a two-counter machine \(M_m\) that halts from \((0,0)\) exactly when \(m\in X\). The encoding \(\varphi\) is computable; \cite{DGM} do not say so explicitly, but their deduction of undecidability requires it. Composing the two maps, \(m\mapsto\varphi(M_m)\) is computable and \(m\in X\iff\varphi(M_m)\in H_U\), so \(X\) many-one reduces to \(H_U\). Ivanov's definition of weak universality \cite[Section~2.3]{Ivanov} is stated for convergent computations only, so for the equivalence of halting we rely on the formulation of \cite{DGM}. In the formulation of \cite{DGM} a state other than the halt state may have no outgoing transition, and a run that reaches it stops without halting. If the fixed program has such states, replace each by an increment instruction that returns to itself; this changes no halting behaviour and gives a program with the instruction set above. We fix \(U\) from now on; the compiler below works for any program of this form.
+
+\subsection{A polynomial successor relation}
+Assign distinct rational codes in \([3/4,1]\) to the instructions, including the halt code \(q_H\). At a \emph{genuine machine point} the code coordinate is an instruction code and the two counter coordinates are \(a=2^{-n_1}\), \(b=2^{-n_2}\), with clock \(t\in(0,1]\) and any marker \(u\in[0,1]\). Increment halves the respective coordinate. A zero test has a zero branch requiring that coordinate to equal one and keeping it unchanged. Its decrement branch doubles the coordinate. At a genuine zero counter the doubled value is two and cannot lie in the parameter cube; at a positive counter only the decrement branch is possible. Nonhalt branches set \(t'=t/2\), \(u'=0\), and change the program code as directed. The separate branch from \(q_H\) holds both counters and the code fixed and sets \(t'=u'=0\).
+
+For each of these branches form a polynomial factor by summing \((q-q_{\rm source})^2\), the squared zero guard \((a-1)^2\) or \((b-1)^2\) where applicable, and the squares of the five output discrepancies between \(y\) and the branch's specified affine image of \(x\). A vanishing factor imposes exactly the branch's input and output restrictions. We add reserve branches to finance the moment conditions. For each of the four coordinates \(q,a,b,t\), choose independently either \(v'=2v\) or \(v'=2v-B_v\), with \(B_q=1/4\), \(B_a=B_b=B_t=1\); always set \(u'=0\). For each of the 16 choices include the sum of the squared output discrepancies as another factor. They have valid closed orbits on a finite dyadic grid in the reserve box
+\[
+ \mathcal{D}_{\rm box}=[0,1/4]\times[0,1]^3\times[0,1/4]:
+\]
+choose, coordinate by coordinate, the affine branch returning the coordinate to its own interval, where the dyadic grid is preserved. Define \(h(x,y)\) as the product of all machine and reserve factors. It is a rational polynomial, nonnegative everywhere, and its zero set is the union of the branch relations. A fixed program fixes the whole polynomial.
+
+\begin{lemma}[Unique successor]
+\label{lem:successor}
+At every genuine machine point \(x\) the set \(\{y\in[0,1]^5:h(x,y)=0\}\) has exactly one element \(s(x)\): the image of \(x\) under the branch of its instruction that the machine takes. If the instruction is not the halt, \(s(x)\) is again a genuine machine point, with clock \(t/2\) and marker zero; at the halt code \(s(x)\) has clock zero.
+\end{lemma}
+
+\begin{proof}
+A machine factor whose source code differs from \(q\) is positive. Reserve factors have no guard, but they require \(y_q\in\{2q,2q-1/4\}\), and \(q\ge3/4\) gives \(y_q\ge5/4\), outside the cube. The factors of the instruction at \(q\) vanish exactly at their images when their guards hold. An increment and the halt have one branch. For a test of a counter with value \(c=2^{-n}\), the zero branch requires \(c=1\), that is \(n=0\), and the decrement branch gives \(2c\), which lies in \([0,1]\) exactly when \(n\ge1\). So exactly one branch has an image in the cube, and it is the branch the machine takes.
+\end{proof}
+
+Given an input \((n_1,n_2)\), let \(x_0=(q_{\rm init},2^{-n_1},2^{-n_2},1,1)\) and \(x_{l+1}=s(x_l)\) as long as the clock of \(x_l\) is positive. The clock of \(x_l\) is \(2^{-l}\) until the halt instruction is reached. If the machine halts, the orbit ends with the zero-clock image of the halt point. If it never halts, the orbit is infinite and its points are pairwise distinct because their clocks are. This holds even for a program whose machine configurations repeat periodically: the code and counters then repeat, but the clock does not, so no finite cycle of parameter vectors satisfies the successor relation.
+
+\subsection{Fixed moments and the size of the game}
+\label{sec:moments}
+Let \(N\) be the number of factors of \(h\): \(N=N_m+16\), where \(N_m\) counts one factor for each increment and halt instruction and two for each test. Each factor has degree at most two in each variable, so \(h\) has degree at most \(2N\) in each variable; take \(R=2N\), which also covers the exponents \(e_4\), \(e_5\) and \(2e_k\) used in the tests and the pin below. Let \(S=2^J\) be the least power of two with \(S\ge R\), and let \(D\) be the full product grid of the five reserve intervals with \(S\) equal subdivisions per coordinate, so \(|D|=(S+1)^5\). Let \(M_\alpha\) be the \(\alpha\)-moment of the uniform law on \(D\) and put \(w=1/|D|\). All moments are positive rational numbers and \(M_0=1\). Take the product subset \(D_*\subset D\) of the first \(R+1\) nodes in each coordinate. The matrix
+\[
+ V_{\alpha z}=z^\alpha,\qquad \alpha\in I,\ z\in D_* ,
+\]
+is a tensor product of invertible one-dimensional Vandermonde matrices. Define the rational constants
+\[
+ C=\max\{1,\|V^{-1}\|_\infty\},\quad
+ A_0=\min\{1/8,w/(16C)\},\quad
+ \rho=\min\{w/8,w/(32C)\}.
+\]
+All quantities so far depend only on the fixed program, not on either initial counter.
+
+The game is specified by these rules, not by a printed table. It has \((R+1)^{10}\) payoff states, and each player has
+\[
+ 3\cdot\bigl(1+(R+1)^5((R+1)^5-1)\bigr)\cdot\bigl(1+3R(R+1)^4\bigr)^5\cdot2\cdot2^6
+\]
+actions, for the test coordinate, the tie chain, the five calibration chains, the marker and the six broadcast bits. For the three-instruction program used by the programs of Section~\ref{sec:scope} (\(N=20\), \(R=40\), \(S=64\)) this gives \(41^{10}\approx1.3\times10^{16}\) states, about \(2.3\times10^{61}\) actions per player and \(|D|=65^5\approx1.2\times10^9\). For the program \(U_2\) of \cite{Ivanov} (\(N=406\), \(R=812\), \(S=1024\)) it gives \(813^{10}\approx1.3\times10^{29}\) states, about \(6.6\times10^{106}\) actions per player and \(|D|=1025^5\approx1.1\times10^{15}\).
+
+\subsection{An input encoded only in the target}
+Given the input \((n_1,n_2)\), prescribe in state \((\alpha,\beta)\) the marker-one probabilities
+\begin{equation}
+ p_1(\alpha,\beta)=\frac{A_0x_0^\alpha}{M_\alpha},\qquad
+ p_2(\alpha,\beta)=\frac{A_0x_0^\beta}{M_\beta},
+\label{eq:marker-target}
+\end{equation}
+with independent marker flags in each state, interpreted as terminal sets \(F_m\), and no other terminal sets. The family of Theorem~\ref{thm:main} is \(\tau_n\), the target \eqref{eq:marker-target} for the input \((n,0)\). These are rational target entries, computable from \(n\). They lie in \([0,1]\) because the reference law constructed below contains \(A_0\delta_{x_0}\) and has moments \(M_\alpha\), so \(A_0x_0^\alpha\le M_\alpha\). The input can be read off the target: \(2^{-n}=p_1(e_2,0)M_{e_2}/A_0\). So \(n\) is computable from \(\tau_n\), and a rational table belongs to the family exactly when this number is a power of \(1/2\), with \(n\) its exponent, and the table equals \(\tau_n\); this is decidable.
+
+In state \((0,0)\) each player has positive marked mass \(A_0\). In any independent implementation, Lemma~\ref{lem:moments}(a) applies, and the marker of a label is one exactly when \(u>1/2\). The target therefore gives \(\int 1_{\{u>1/2\}}x^\alpha\,d\mu_1=A_0x_0^\alpha\) for every \(\alpha\in I\). Using \(\alpha=0\), \(e_k\) and \(2e_k\),
+\[
+ \int 1_{\{u>1/2\}}(x_k-x_{0,k})^2\,d\mu_1=A_0\bigl(x_{0,k}^2-2x_{0,k}^2+x_{0,k}^2\bigr)=0 .
+\]
+Every coordinate has zero conditional variance. Thus \emph{every} independent implementation of \eqref{eq:marker-target} gives \(\mu_1\) an atom of mass \(A_0\) at \(x_0\), and likewise \(\mu_2\). The rest of the support is not prescribed.
+
+\subsection{The reserve correction works for finite and infinite orbits}
+
+\begin{lemma}[Countable and finite implementations]
+\label{lem:construction}
+For every input, the target \eqref{eq:marker-target} has a countable conditionally independent implementation whose label probabilities are computable to any prescribed precision, uniformly in the input. If the program halts from the input, the implementation is finite and rational, with \(|D|\) plus the length of the orbit labels per player.
+\end{lemma}
+
+\begin{proof}
+Give the anchor \(x_0\) mass \(A_0\) and each subsequent orbit point \(x_l\), \(l\ge1\), mass \(\rho\,2^{1-l}\). The total added mass is at most \(A_0+2\rho\). Orbit points have code at least \(3/4\), so they lie outside \(D\), and they are pairwise distinct. Let \(E_\alpha\) be the \(\alpha\)-moment of the added measure and change the uniform weights on \(D_*\) by
+\[
+ \Delta=-V^{-1}E .
+\]
+Since all cube monomials are bounded by one, every entry satisfies \(|\Delta_z|\le C(A_0+2\rho)\le w/16+w/16=w/8\). Therefore all reserve points keep mass at least \(7w/8\). The resulting measure \(\mu\) has moments \(M_\alpha+(V\Delta)_\alpha+E_\alpha=M_\alpha\) for every \(\alpha\in I\), including the mass moment, so it is a probability law on \([0,1]^5\). Use it as the reference law of both players in Lemma~\ref{lem:moments}(b). On the orbit the marker is one at \(x_0\) alone, \(u=0\) thereafter, and all reserve markers are at most \(1/4\); so no mass lies on \(\{u=1/2\}\), and the marked part of \(\mu\) is \(A_0\delta_{x_0}\), which gives exactly the marker probabilities \eqref{eq:marker-target}.
+
+The funding condition holds. At a positive-clock orbit point \(x_l\), Lemma~\ref{lem:successor} gives \(h(x_l,x_{l+1})=0\), and \(x_{l+1}\) has mass \(\rho\,2^{-l}=\rho t\), including the transition into the zero-clock point if present. At a reserve point the grid contains a reserve successor \(y\) with \(h(x,y)=0\) and mass at least \(7w/8\ge\rho\ge\rho t\). At a zero-clock point no successor is needed. Lemma~\ref{lem:moments}(b) now gives a countable independent implementation. For a halting program it is finite and rational.
+
+In the nonhalting case the label probabilities are computable. Index the orbit labels by \(l\in\mathbb N\). The probability of label \(l\) in state \((\alpha,\beta)\) for player~1 is \(\mu(\{x_l\})x_l^\alpha/M_\alpha\), which is computed exactly by simulating \(l\) steps; if the orbit has ended before step \(l\), the label has probability zero. For a reserve label the weight \(w+\Delta_z\) depends on the whole orbit. Computing \(\Delta\) from the moment vector \(E^{(L)}\) of the first \(L\) orbit points changes it by at most \(\|V^{-1}\|_\infty\|E-E^{(L)}\|_\infty\le C\rho\,2^{1-L}\), since the omitted masses sum to at most \(\rho\,2^{1-L}\) and the monomials are bounded by one. The statewise factors \(z^\alpha/M_\alpha\le1/M_{\min}\), with \(M_{\min}=\min_\alpha M_\alpha>0\), are fixed rationals. So every label probability is computable to any prescribed precision, with an error bound that does not depend on the input. The rational game and target are computed without deciding halting.
+\end{proof}
+
+\begin{lemma}[No finite implementation without halting]
+\label{lem:converse}
+If the program does not halt from the input, the target \eqref{eq:marker-target} has no finite conditionally independent implementation.
+\end{lemma}
+
+\begin{proof}
+Take a finite implementation and its reference laws \(\mu_1,\mu_2\) from Lemma~\ref{lem:moments}(a); both are supported in \([0,1]^5\), and \(\mu_1\) has an atom at \(x_0\). As long as the clock of \(x_l\) is positive, Lemma~\ref{lem:moments}(a) at a positive label with parameter \(x_l\), together with Lemma~\ref{lem:successor}, forces the rival's law to give positive mass to \(\{x_{l+1}\}\), so the rival has a positive label with parameter \(x_{l+1}\). Applying the same argument to that label, now using the other player's conjecture, gives an alternating chain. If the machine never halts, every step has a strictly smaller positive clock, so the chain requires infinitely many distinct parameter atoms; since both anchors are pinned, both players need them. A finite experiment has finitely many labels, so no finite experiment implements the target.
+\end{proof}
+
+Lemmas~\ref{lem:construction} and~\ref{lem:converse} show that finite exact implementation is equivalent to halting. The program, \(h\), \(D\), the moments and the prior are all fixed when the program is \(U\); only the rational target \eqref{eq:marker-target} changes.
+
+\section{Public disclosure, effective search, and approximation}
+\label{sec:public}
+
+\begin{proposition}[Free public announcements]
+\label{prop:public}
+If the program does not halt from the input, no implementation of \eqref{eq:marker-target} with a public signal on a standard Borel space has finite private alphabets branch by branch.
+\end{proposition}
+
+\begin{proof}
+Take such an implementation, and use regular conditional distributions given \(P\), which exist on standard Borel spaces. A type \((p,\ell_i)\) assigns probability one to rival types with the same \(p\), so its posterior and its conjectures concern only the branch \(p\): a finite experiment with the conditional prior \(\pi_p\) of \(\theta\) given \(P=p\) and independent labels given \((\theta,p)\). By Lemma~\ref{lem:onestage} its terminal sets are the best-reply sets computed within the branch. The target puts the terminal sets in \(\{F_0,F_1\}\) almost surely, so for almost every \(p\) every positive label of branch \(p\) has terminal set \(F_0\) or \(F_1\).
+
+First, the branch prior is uniform. Averaging the tie conditions of the proof of Lemma~\ref{lem:moments}(a) over the positive labels of player~1 in branch \(p\) gives \(\pi_p(\alpha,\beta)=\pi_p(\alpha,0)\); player~2 gives \(\pi_p(\alpha,\beta)=\pi_p(0,\beta)\). The rectangular table is connected by row and column equalities, so \(\pi_p\) is uniform. Hence Lemma~\ref{lem:moments}(a) applies within almost every branch, and every type \(Z=(P,\ell_1)\) of player~1 satisfies \eqref{eq:posterior} with a parameter \(X(Z)\in[0,1]^5\) and \(a_0(Z)>0\), almost surely. The parameter is a measurable function of the type, since \(X_k(Z)=M_{e_k}\Pr(\theta=(e_k,0)\mid Z)/\Pr(\theta=(0,0)\mid Z)\).
+
+Let \(\lambda_\theta\) be the law of \(Z\) in state \(\theta\). Since the global prior is uniform, Bayes' rule and \eqref{eq:posterior} give \(d\lambda_{(\alpha,\beta)}/d\lambda_{(0,0)}=X^\alpha/M_\alpha\). The marker of type \(Z\) is one exactly when \(U(Z)>1/2\), where \(U(Z)\) is the marker coordinate of \(X(Z)\). The target gives, for every \(\alpha\in I\),
+\[
+ \int 1_{\{U>1/2\}}X^\alpha\,d\lambda_{(0,0)}=M_\alpha\,p_1(\alpha,\beta)=A_0x_0^\alpha .
+\]
+With \(\alpha=0\), \(e_k\), \(2e_k\) this gives \(\int1_{\{U>1/2\}}(X_k-x_{0,k})^2\,d\lambda_{(0,0)}=0\) for each \(k\), so \(X=x_0\) almost surely on \(\{U>1/2\}\), and \(\lambda_{(0,0)}(U>1/2)=A_0>0\). Hence the set of branches \(p\) in which player~1 has a positive label with parameter \(x_0\) has positive probability under \(P\) given \(\theta=(0,0)\), and so positive probability under \(P\). In almost every such branch, the alternating chain of the proof of Lemma~\ref{lem:converse} requires infinitely many distinct parameters, hence infinitely many positive private labels, when the program does not halt. So the private alphabets are not finite in a set of branches of positive probability.
+\end{proof}
+
+When the program halts, the design of Lemma~\ref{lem:construction} needs no disclosure, so disclosure does not change the answer. The argument allows an atomless public signal and does not equate its fibers to events of positive probability.
+
+\paragraph{Finite search.}
+The next two results show that, for any fixed finite game, finite implementability is recursively enumerable, and that for each bound on the alphabets it is decidable. For the family they are not needed for completeness, which follows from the equivalence with halting, but they give the final statement of Theorem~\ref{thm:main}.
+
+\begin{lemma}[Finitely many branches suffice]
+\label{lem:barycenter}
+Let \(X\) be a bounded random vector in \(\mathbb R^d\) with \(X\in V\) almost surely. Then \(\mathbb EX\) is a convex combination of at most \(d+1\) points of \(V\).
+\end{lemma}
+
+\begin{proof}
+By Carath\'eodory's theorem it suffices to show \(\mathbb EX\in\operatorname{conv}V\). We argue by induction on the dimension of the affine hull of \(V\); if it is zero, \(X\) is constant. Let \(K=\operatorname{conv}V\). If \(\mathbb EX\) lies in the relative interior of \(K\), we are done. Otherwise \(\{\mathbb EX\}\) and \(K\) can be separated properly \cite[Theorem~11.3]{Rockafellar}: there are a linear functional \(g\) and a number \(c\) with \(g(\mathbb EX)\le c\le g(v)\) for all \(v\in K\), and \(K\) is not contained in the hyperplane \(\{g=c\}\). Then \(g(X)\ge c\ge g(\mathbb EX)=\mathbb E\,g(X)\), so \(g(X)=c\) almost surely and \(g(\mathbb EX)=c\). In particular \(\mathbb EX\) lies in the hyperplane, so by properness \(K\) does not. Thus \(X\in V\cap\{g=c\}\) almost surely, and this set has an affine hull of smaller dimension. By induction \(\mathbb EX\in\operatorname{conv}(V\cap\{g=c\})\subseteq K\).
+\end{proof}
+
+\begin{proposition}[Decision for each alphabet bound]
+\label{prop:search}
+Fix any finite game with rational payoffs and prior, and an integer \(K\). Given a rational target, it is decidable whether it has an implementation by a public signal with at most \(K\) values and private labels, at most \(K\) per player, independent given the state and the public value. Consequently the set of rational targets with a finite implementation, with or without a finite public signal, is recursively enumerable. A target with an implementation by a public signal on a standard Borel space and finite private alphabets branch by branch also has one with a finite public signal.
+\end{proposition}
+
+\begin{proof}
+The unknowns are the public law \(g(j\mid\theta)\) and the private laws \(f_i(\ell_i\mid\theta,j)\). The type space is finite, with at most \(K^2\) types per player. In a finite type space each elimination stage before the iteration stops removes at least one pair of a type and an action, so the iteration stops after at most \(N_K=K^2(|A_1|+|A_2|)\) stages. Enumerate all candidate sequences of menus \((S_i^k(\tau_i))_{k\le N_K}\), which are finitely many. For each candidate, write the conditions that the candidate is the iteration and that the induced law is the target. Action \(a\) belongs to \(S_i^{k+1}(\tau_i)\) exactly when there exist conjecture probabilities over the rival's actions in \(S_j^k\), one law for each rival type, under which \(a\) is a best reply; after multiplying by the positive probability of the own type, the expected payoff differences are polynomials in the unknowns and the conjecture probabilities. Removed actions satisfy the negation, a universally quantified condition. The probability of each terminal profile in each state is a polynomial in the unknowns, summed over the types whose candidate terminal sets give that profile. The whole is a finite disjunction of first-order sentences over the real field with rational coefficients, computable from \(K\) and the target, and the first-order theory of the real field is decidable \cite{Renegar}. Taking the union over \(K\) gives a procedure that halts exactly on the targets with a finite implementation.
+
+For the last claim, let \(v(p)\) be the vector of probabilities of the state and the terminal profile in branch \(p\), a vector in a fixed finite dimension \(d\). The target is \(\mathbb E\,v(P)\), and almost every \(v(p)\) belongs to the set \(V\) of vectors of branches with finite private alphabets. By Lemma~\ref{lem:barycenter} the target is \(\sum_{j\le d+1}\lambda_jv(p_j)\) for such branches. Since the state marginals of the \(v(p_j)\) average to the prior, the finite public signal with \(\Pr(Q=j\mid\theta)=\lambda_j\Pr(\theta\mid P=p_j)/\Pr(\theta)\), followed by the private experiment of branch \(p_j\), reproduces each branch, because a branch's terminal sets depend only on its own conditional prior and private laws. It implements the target with finitely many public values and labels.
+\end{proof}
+
+\begin{proposition}[Effective approximation]
+\label{prop:approx}
+Let \(M_{\min}=\min_{\alpha\in I}M_\alpha>0\). For every input and every integer \(L\ge1\), a finite conditionally independent experiment with at most \(|D|+L+1\) labels per player, computable from the input and \(L\), induces a law of \((\theta,S_1^\infty,S_2^\infty)\) within total variation \(4\rho\,2^{-L}/M_{\min}\) of the target \eqref{eq:marker-target}.
+\end{proposition}
+
+\begin{proof}
+Simulate at most \(L\) successor steps from \(x_0\) and keep the orbit points \(x_0,\ldots,x_{L'}\) obtained, \(L'\le L\). If a zero-clock point is reached, the construction of Lemma~\ref{lem:construction} is exact and finite. Otherwise build the reference law \(\mu\) of that proof from this finite prefix: the masses \(A_0\) and \(\rho\,2^{1-l}\) for \(1\le l\le L\), corrected on \(D_*\) by \(\Delta=-V^{-1}E\) for the moments \(E\) of the prefix. The bound \(|\Delta_z|\le w/8\) holds as before, so \(\mu\) is a probability law on \([0,1]^5\) with moments \(M_\alpha\), no mass on \(\{u=1/2\}\) and marked part \(A_0\delta_{x_0}\). Use the experiment of Lemma~\ref{lem:moments}(b) with \(\mu\) for both players; it has \(|D|+L+1\) labels per player.
+
+Every label other than the last orbit point \(x_L\) keeps its funding: orbit points \(x_l\) with \(l<L\) have the successor \(x_{l+1}\) of mass \(\rho t\), reserve points have reserve successors, and the proof of Lemma~\ref{lem:moments}(b) applies to them verbatim, since it uses only the label's own posterior and the reference law. So their terminal sets are \(F_0\) or \(F_1\) as the marker prescribes. At \(x_L\) the only zero of \(h(x_L,\cdot)\) in the cube is \(x_{L+1}\), which is not in the support: it is not in \(D\) because its code is at least \(3/4\), and its clock \(2^{-L-1}\) differs from those of all retained orbit points. By the argument of Lemma~\ref{lem:moments}(a), test level~1 is not a best reply at \(x_L\), so the terminal set there differs from the target; by Lemma~\ref{lem:onestage}, all other terminal sets are as computed, whatever the menu at \(x_L\).
+
+Couple the induced law with the target through the same draw of the state and labels, assigning to each label the terminal set \(F_{1\{u>1/2\}}\) prescribed by its marker; since the marker law of \(\mu\) is exactly \eqref{eq:marker-target}, this assignment has the target law. The two assignments differ only when some player's label is \(x_L\). For player~1 this has probability \(\sum_\theta\Pr(\theta)\mu(\{x_L\})x_L^\alpha/M_\alpha\le\rho\,2^{1-L}/M_{\min}\), and likewise for player~2. So the total variation distance is at most \(2\rho\,2^{1-L}/M_{\min}=4\rho\,2^{-L}/M_{\min}\).
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+Take the game of Section~\ref{sec:compiler} for the program \(U\), with the moments and constants of Section~\ref{sec:moments}, and the family \(\tau_n\) of Section~\ref{sec:halting}; its stated properties as a family were shown there. Part~1 is Lemma~\ref{lem:construction}. The equivalence in part~2 is Lemmas~\ref{lem:construction} and~\ref{lem:converse}. Since \(n\mapsto\tau_n\) is computable, \(H_U\) many-one reduces to the set of family members with a finite implementation; conversely that set is recursively enumerable, since on a given table one can decide membership in the family, compute \(n\) and run \(U\) from \((n,0)\). By the Fact it is therefore complete for the recursively enumerable sets under many-one reductions, and so undecidable. Part~3 is Proposition~\ref{prop:public} and Lemma~\ref{lem:construction}. For part~4, given \(\epsilon\), take \(L=\max\{1,\lceil\log_2(4\rho/(M_{\min}\epsilon))\rceil\}\) in Proposition~\ref{prop:approx}; then \(|D|+L+1\le|D|+c+\log_2(1/\epsilon)\) with \(c=3+\max\{0,\log_2(4\rho/M_{\min})\}\). Finally, if a total computable function of the target bounded, for every family member with a finite implementation, the alphabet sizes of some finite implementation, Proposition~\ref{prop:search} with \(K\) equal to that bound would decide membership in that set, since by part~3 a member without a finite implementation has none with a finite public signal either; this contradicts part~2. \qed
+
+The exact countable design also has bounded expected prefix-code length, uniformly in the input: code reserve labels with a fixed number of bits and orbit label \(l\) with \(2\lfloor\log_2(l+1)\rfloor+1\) bits; since orbit label \(l\) has probability at most \(\rho\,2^{1-l}/M_{\min}\) in every state, the expected length is bounded by a constant of the game. This is a statement about expected length, not a bound on the number of possible labels. For the three-instruction program of Section~\ref{sec:moments}, \(\rho/M_{\min}\) is about \(10^{-197}\), so one step of simulation already gives a total variation error of that order; the constants of the construction are enormous.
+
+\section{A small example: a hidden bit replaces an infinite alphabet}
+\label{sec:example}
+The reduction uses many finite states to implement arbitrary transition guards. A six-state example illustrates the exact mechanism without a universal machine, and shows why independent and correlated signals must be distinguished.
+
+Take six equiprobable states \((r,s)\in\{00,01,02,10,11,20\}\), moments \(M_0=1,M_1=2/3,M_2=4/7\), and two players. Their own actions consist of test \(T\in\{0,1,2\}\), two chains \(Q,E\in\{0,1,2,3\}\), and neutral bits \(b,z\). Payoffs are additive over their own coordinates. For player~1 the three \(E\) increments compare \(00\) with \(01\), \(00\) with \(02\), and \(10\) with \(11\), exactly as the corresponding indicator differences in the main tie construction. The \(Q\) increments are \(L_0,L_1,L_0\), with
+\[
+ L_r=M_r\,1_{\{\theta=(r,0)\}}z_{\rm rival}
+         -M_{r+1}\,1_{\{\theta=(r+1,0)\}}.
+\]
+For \(T\), use physical coefficients \(W_{00}=1,\ W_{11}=M_1^2\) and zero otherwise, together with \(H_{02}=M_2,\ H_{20}=M_2/4,\ H_{11}=-M_1^2\) and zero otherwise. Take the adjacent gains
+\[
+ W_\theta b_{\rm rival}-c_\theta,\qquad
+ (W_\theta+H_\theta)b_{\rm rival}-c_\theta,\qquad
+ c_\theta=\frac{M_1}{8}1_{\{\theta=11\}}.
+\]
+Player~2 uses the transpose. All strategic coefficients are nonnegative. The target is full survival for both players in every state.
+
+Under independent signals, the tie and calibration constraints imply the same monomial posterior construction on this sparse state family, by the arguments of Lemma~\ref{lem:moments}(a). Specifically the reference laws have moments \(M_0,M_1,M_2\); player~1's conditional label law has density \(x^r/M_r\) relative to its reference law, with the analogous \(y^s/M_s\) for player~2. To see this, the \(E\) increments force equalities within each physical row for player~1 and each column for player~2. The rival's calibration-strip law is consequently common across the relevant states. The two intermediate \(Q\) levels force the adjacent ratios \(a_1/a_0\) and \(a_2/a_1\) to agree, with the same zero-ratio convention as in Lemma~\ref{lem:moments}. The posterior rows thus have the stated monomial factors. For a rival broadcast conjecture \(\gamma\), the test gains, after scaling, are
+\[
+ G_1(x)=\int (1+xy)\gamma(y)\,d\mu_2-\frac{x}{8},\qquad
+ G_2(x)=G_1(x)+\int (y-x/2)^2\gamma(y)\,d\mu_2 .
+\]
+Survival of \(T=1\) at \(x>0\) forces a positive rival atom at \(y=x/2\). Since \(M_1>0\), each reference law has a positive atom, and by symmetry each positive atom starts an infinite alternating descending chain. So finite independent exact implementation is impossible. The countable reference law with atoms \(x_l=2^{-l}\), \(l\ge0\), and masses \(2^{-l-1}\) has the required moments and supplies enough successor mass: the next atom has mass \(x_l/4\), exceeding the bill \(x_l/8\). Use the appropriate fraction of that atom to fund the test, and calibrate with a constant \(z\)-forecast of probability \(x_l\). Every action is then a best reply to some conjecture, and as in Lemma~\ref{lem:onestage} elimination ends after one stage.
+
+Now permit one fair common hidden bit. Draw player~1's bit fairly in every state, and let player~2's bit match it in states \(00,11\) and differ in the other four. The actual signal law in each state is a mixture of two products, with two observed labels per player. Each own posterior is uniform. At a fixed own bit, conjecture that \(z=1\) with probabilities \(2/3\) on a matching rival bit and \(6/7\) otherwise. In either player's calibration strip this makes all \(Q\) increments zero, since \(M_0(2/3)=M_1\) and \(M_1(6/7)=M_2\). For test level~1 conjecture \(b=1\) on a matching bit with probability \(M_1/8=1/12\) and otherwise zero. The second increment is zero in interim expectation and the first strictly positive. Constant \(b=0,1\) support the two extremes. As the rival's \(b,z\) bits can be forecast jointly with any desired pair of marginals, all levels survive. Hence the same target has a two-label correlated implementation. This example establishes a role for hidden correlation; it does not resolve finite implementation in the universal game if hidden correlation is allowed.
+
+\section{Conclusion}
+The exact finite question and approximate design have different answers. The proof uses the option to choose a state-blind conjecture that funds one interior action, and it makes that option depend on a positive atom at a specified successor. Countably many successors may suffice, with finite expected communication, but their existence cannot always be reduced to a finite alphabet, and which targets can be so reduced is, given the universality fact of Section~\ref{sec:fact}, as hard to recognize as the halting problem. The result does not establish undecidability for ordinary ICR, Nash equilibrium, or unrestricted correlated signals; for ICR the finite-versus-countable distinction disappears by the recoding theorem of \cite{AtSignals}. It shows that permitting finite but unbounded independent alphabets does not, by itself, make exact IPCR implementation decidable.
+
+\section{Scope and programs}\label{sec:scope}
+The theorem is established by the proofs; no program can test it. The programs compute, in exact rational arithmetic and for any program table of the stated form, the parameters of the reduction: guards and branch maps, the coefficients of \(h\), the moments, the constants \(C\), \(A_0\) and \(\rho\), target cells, orbit prefixes and weights, single correction cells and single adjacent-gain cells. They do not construct the game: they enumerate no actions or chain orders, evaluate no payoff of an action profile and compute no rationalizable sets. Coefficient queries are practical only for low exponents. They are run on one three-instruction program (test counter~1: zero to the halt, otherwise to an increment that loops on itself) with a halting input \((0,0)\) and a continuing input \((1,0)\); this program is not universal, and its continuing run is an increment loop with an unbounded counter, not a periodic cycle. For it the programs check the successor relation and its uniqueness along both orbits, reserve closure at sampled grid points, the weight and correction bounds, the per-axis interpolation identity behind the moment correction and the moments of the corrected reference law at four exponents, the moment pins of the target, monotonicity in the rival bit at three test cells, and the identities of the six-state example; a separately written program recomputes these quantities by a different route, including coefficients of \(h\) and payoff cells. A bounded simulation is not a halting decision.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first version of the text were obtained mainly with Astra~6.2; Claude Fable~5.2 was used for the independent checks described below, for the corrections that came out of them and, under the same direction, to work out in full the arguments that the first version only outlined, including two lemmas added at that stage (Lemmas~\ref{lem:onestage} and~\ref{lem:barycenter}). The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorem~\ref{thm:main}, in all four parts and with its final statement, Lemmas~\ref{lem:onestage}, \ref{lem:moments}, \ref{lem:successor}, \ref{lem:construction}, \ref{lem:converse} and~\ref{lem:barycenter}, Propositions~\ref{prop:public}, \ref{prop:search} and~\ref{prop:approx}, and the example of Section~\ref{sec:example} are proved in the text; the proofs contain no computer-assisted step. Quoted and not proved here: the Fact of Section~\ref{sec:fact} on a fixed universal two-counter program, on which the completeness and undecidability statements of Theorem~\ref{thm:main} rest (the equivalence between finite implementability and halting does not depend on it); the decidability of the first-order theory of the real field \cite{Renegar}, used in Proposition~\ref{prop:search} and the final statement of Theorem~\ref{thm:main}; proper separation of convex sets \cite{Rockafellar} and Carath\'eodory's theorem, used in Lemma~\ref{lem:barycenter}; and the results of the works discussed under related work. For the Fact, Section~5 of the extended version of Daviaud, Guillon and Merlet and Sections~2.2, 2.3 and~5.2 of Ivanov's thesis were read; they give the instruction set, the input convention \((n,0)\) and an explicit program. The program listing in the appendix of the thesis was parsed: it has 278 instructions (112 tests, 165 increments and one halt), and every state has an instruction. Minsky's article and book and Korec's article were not opened, and the completeness form is derived from these sources by the composition of computable encodings given after the Fact. The proofs of the first version were checked again in two separate AI-assisted checks: one read the text line by line; the other tried to construct counterexamples, namely finite independent experiments for nonhalting inputs, periodic programs whose machine configurations repeat, pooled types and atoms off the orbit, and exact elimination on the six-state example. Neither found a false theorem. They found the following, which the text now corrects. The claim of completeness for the recursively enumerable sets needs many-one completeness of the fixed program's halting set on inputs \((n,0)\), not only its undecidability, and one of the two works cited for it in the source, Dudenhefner's, does not contain it; the Fact now states the form used, with sources that support it. The converse half of Lemma~\ref{lem:moments} needed the reference laws supported in the unit cube. The approximation of Theorem~\ref{thm:main}(4) uses \(|D|+O(\log(1/\epsilon))\) labels per player, where \(|D|\) is a constant of the fixed game, not \(O(\log(1/\epsilon))\). The text now also states that elimination ends after one stage, the size of the fixed game, that the input is encoded in the target, the total-variation convention, the measurability assumption for general label spaces, why a periodic program gives no finite cycle of posteriors, why the companion's finite recoding for interim correlated rationalizability does not carry over, and that the family is decidable; the exponent vectors \(e_t,e_u\), which clashed with the parameters \(t,u\), are now \(e_4,e_5\). The arguments for public disclosure, for the finite search, for the computability of the countable design and for the approximation, outlined in the source, are now written out; with one-stage elimination the source's argument by weak-* compactness for general label spaces is no longer needed and has been removed. The lemmas and written-out arguments added after those two checks, among them Lemmas~\ref{lem:onestage} and~\ref{lem:barycenter} and the proofs of Propositions~\ref{prop:public}, \ref{prop:search} and~\ref{prop:approx}, were read line by line in a further separate AI-assisted check, which found no false step in them; it recomputed the construction in exact rational arithmetic on two other counter programs, one of which repeats its configurations with period four, and repeated the exact elimination on the six-state example, with no disagreement. The first two checks rebuilt the construction in exact rational arithmetic on a three-instruction program: at every positive-clock point of a halting orbit (2 points) and of a continuing orbit (60 points) the zero set of \(h(x,\cdot)\) in the cube is the predicted successor; the corrected reference law has the moments \(M_\alpha\) exactly at the six exponents tested, the largest correction is below \(4\times10^{-48}w\), and the largest target entry is about \(4\times10^{-202}\); after truncation at 12 steps only the last point loses test level~1; a program that increments and decrements in a loop gives 41 distinct parameter vectors although its configurations repeat with period two. On the six-state example, exact elimination confirmed that a finite law with the right moments keeps the tie and calibration levels but loses test level~1 at some atom (400 pairs of laws with at most four atoms each), that 300 random independent experiments with two to four labels never give full survival, that the truncations of the countable law tested fail only at small atoms near the truncation point, and that the two-label hidden-bit design gives full survival. A separately written program, included as \texttt{check\_independent.py}, recomputed 668 quantities of the construction by a different route and found no disagreement. The programs that came with the source reproduced their recorded output exactly, apart from line endings. No case contradicted the text. The references with a DOI were checked against their Crossref or DataCite records, the arXiv preprints against their arXiv records, and the companion texts against their sources; for Dudenhefner and Tang the full texts were read, and for Dekel, Fudenberg and Morris and for Ely and Peski the journal pages. A keyword search of arXiv, the web and GitHub on 12 December 2026 found no earlier undecidability result for rationalizability or for the choice of information structures.
+
+\textbf{Limits:} The result is about exact implementation under interim partially correlated rationalizability with two players and private signals that are independent conditional on the payoff state (and on the public announcement, when there is one). It is not about Nash equilibrium, about ordinary interim correlated rationalizability, for which the finite-versus-countable distinction disappears by the recoding theorem of the companion text, or about unrestricted correlated private signals, for which the example of Section~\ref{sec:example} shows that one hidden bit can replace an infinite alphabet; decidability with correlated private signals is left open. The fixed game is very large: for the universal program of Ivanov's thesis it has about \(1.3\times10^{29}\) payoff states and about \(10^{107}\) actions per player, it is specified by rules rather than by a printed table, and the reduction is effective, not polynomial; the approximation constants are enormous. The completeness and undecidability statements rest on the quoted Fact. No program can test the theorem: the programs check finite instances of the construction on a three-instruction program that is not universal, and none computes rationalizable sets of the fixed game; exact elimination was run only on the six-state example. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python~3 and are at \url{https://github.com/tatashbar/finite-private-implementation-undecidable}, in the folder \texttt{code}. They use only the standard library and exact rational arithmetic, and each is run from that folder with \texttt{python3 -I -B}. \texttt{construction.py} is the module that computes the parameters of the reduction for any program table of the stated form. \texttt{check\_construction.py} (about 20 seconds) checks, on the three-instruction program in \texttt{program\_fixture.json}, the successor relation along a halting and a continuing orbit, reserve successors, the weight and correction bounds, the interpolation identity and the moments of the corrected reference law, the target pins, three test cells and the six-state example. \texttt{check\_query.py} (about 5 seconds per call) prints the size of the game, one target cell and a bounded orbit prefix for a given input. \texttt{check\_independent.py} (about 40 seconds) recomputes the constants, codes, orbits, target cells, correction cells, coefficients of \(h\) and payoff cells by a different route and compares them with \texttt{construction.py}. The file \texttt{code/README.md} gives the command of each program and what it does not check; the saved outputs are in \texttt{code/outputs}. The proofs establish the results; the programs check finite instances of the construction.\par}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{AtSignals} Atashbar, T. (2026). Finite Recoding of Private Signals: Exact Rationalizability and Uniform Alphabet Bounds. Zenodo. \href{https://doi.org/10.5281/zenodo.25110104}{doi:10.5281/zenodo.25110104}.
+\bibitem{AtFinite} Atashbar, T. (2026). When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25105734}{doi:10.5281/zenodo.25105734}.
+\bibitem{AtLimits} Atashbar, T. (2026). Private Information and the Limits of Coordination: Exact Implementation, Hidden Correlation, and Computation. Zenodo. \href{https://doi.org/10.5281/zenodo.25109693}{doi:10.5281/zenodo.25109693}.
+\bibitem{Frontier} Atashbar, T. (2026). A Uniform Information Frontier for Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25108379}{doi:10.5281/zenodo.25108379}.
+\bibitem{Limit} Atashbar, T. (2026). When Independent Signals Cannot Reach the Limit. Zenodo. \href{https://doi.org/10.5281/zenodo.25108505}{doi:10.5281/zenodo.25108505}.
+\bibitem{BT} Blondel, V. D., and J. N. Tsitsiklis (2000). A Survey of Computational Complexity Results in Systems and Control. \emph{Automatica} 36(9), 1249--1274. \href{https://doi.org/10.1016/S0005-1098(00)00050-9}{doi:10.1016/S0005-1098(00)00050-9}.
+\bibitem{DGM} Daviaud, L., P. Guillon, and G. Merlet (2017). Comparison of Max-Plus Automata and Joint Spectral Radius of Tropical Matrices. In \emph{42nd International Symposium on Mathematical Foundations of Computer Science (MFCS 2017)}, LIPIcs 83, 19:1--19:14. \href{https://doi.org/10.4230/LIPIcs.MFCS.2017.19}{doi:10.4230/LIPIcs.MFCS.2017.19}; extended version \href{https://arxiv.org/abs/1612.02647}{arXiv:1612.02647}.
+\bibitem{DFM} Dekel, E., D. Fudenberg, and S. Morris (2007). Interim Correlated Rationalizability. \emph{Theoretical Economics} 2(1), 15--40. \href{https://www.econtheory.org/ojs/index.php/te/article/viewArticle/20070015}{Journal page}.
+\bibitem{Dud} Dudenhefner, A. (2022). Certified Decision Procedures for Two-Counter Machines. In \emph{7th International Conference on Formal Structures for Computation and Deduction (FSCD 2022)}, LIPIcs 228, 16:1--16:18. \href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{doi:10.4230/LIPIcs.FSCD.2022.16}.
+\bibitem{EP} Ely, J. C., and M. Peski (2006). Hierarchies of Belief and Interim Rationalizability. \emph{Theoretical Economics} 1(1), 19--65. \href{https://www.econtheory.org/ojs/index.php/te/article/viewArticle/20060019/10}{Journal page}.
+\bibitem{FMS} Fu, H., C. A. Miller, and W. Slofstra (2025). The Membership Problem for Constant-Sized Quantum Correlations Is Undecidable. \emph{Communications in Mathematical Physics} 406(5), 96. \href{https://doi.org/10.1007/s00220-024-05229-7}{doi:10.1007/s00220-024-05229-7}.
+\bibitem{GV} Gossner, O., and R. Veiel (2026). Direct Representations for Interim Correlated Rationalizability. Preprint, \href{https://arxiv.org/abs/2607.21851}{arXiv:2607.21851}.
+\bibitem{Ivanov} Ivanov, S. (2014). \emph{On the Power and Universality of Biologically-inspired Models of Computation}. PhD thesis, Universit\'e Paris-Est.
+\bibitem{KCG} Koiran, P., M. Cosnard, and M. Garzon (1994). Computability with Low-Dimensional Dynamical Systems. \emph{Theoretical Computer Science} 132(1--2), 113--128. \href{https://doi.org/10.1016/0304-3975(94)90229-1}{doi:10.1016/0304-3975(94)90229-1}.
+\bibitem{Korec} Korec, I. (1996). Small Universal Register Machines. \emph{Theoretical Computer Science} 168(2), 267--301. \href{https://doi.org/10.1016/S0304-3975(96)00080-1}{doi:10.1016/S0304-3975(96)00080-1}.
+\bibitem{Minsky61} Minsky, M. L. (1961). Recursive Unsolvability of Post's Problem of ``Tag'' and Other Topics in Theory of Turing Machines. \emph{Annals of Mathematics} 74(3), 437--455. \href{https://doi.org/10.2307/1970290}{doi:10.2307/1970290}.
+\bibitem{Minsky67} Minsky, M. L. (1967). \emph{Computation: Finite and Infinite Machines}. Englewood Cliffs, NJ: Prentice-Hall.
+\bibitem{MOT} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}.
+\bibitem{Renegar} Renegar, J. (1992). On the Computational Complexity and Geometry of the First-Order Theory of the Reals. Part III: Quantifier Elimination. \emph{Journal of Symbolic Computation} 13(3), 329--352. \href{https://doi.org/10.1016/S0747-7171(10)80005-7}{doi:10.1016/S0747-7171(10)80005-7}.
+\bibitem{Rockafellar} Rockafellar, R. T. (1970). \emph{Convex Analysis}. Princeton, NJ: Princeton University Press.
+\bibitem{Rote} Rote, G. (2024). Probabilistic Finite Automaton Emptiness Is Undecidable. Preprint, \href{https://arxiv.org/abs/2405.03035}{arXiv:2405.03035}.
+\bibitem{Slofstra} Slofstra, W. (2019). The Set of Quantum Correlations Is Not Closed. \emph{Forum of Mathematics, Pi} 7, e1. \href{https://doi.org/10.1017/fmp.2018.3}{doi:10.1017/fmp.2018.3}.
+\bibitem{Tang} Tang, Q. (2015). Interim Partially Correlated Rationalizability. \emph{Games and Economic Behavior} 91, 36--44. \href{https://doi.org/10.1016/j.geb.2015.03.012}{doi:10.1016/j.geb.2015.03.012}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,123 @@
+{
+  "title": "Finite Private Implementation Is Undecidable: A Fixed-Game Result for Partially Correlated Rationalizability",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-12",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>Fix a finite game and ask whether a prescribed outcome under interim partially correlated rationalizability can be implemented exactly with finite private signals that are independent conditional on the payoff state. We show that this question is undecidable for one fixed rational two-player supermodular game with a uniform prior; only the target varies. A target is a rational law of the payoff state and the two terminal rationalizable action sets. Every target in the family used has an exact countable conditionally independent implementation, and free public disclosure before the private draws does not change which targets have a finite one. Within the family, the set of targets with a finite implementation is recursively enumerable and complete for the recursively enumerable sets under many-one reductions. This rests on one quoted fact: a fixed universal two-counter program whose set of halting inputs (n,0) is complete in this sense. Every target in the family nevertheless has effectively constructible finite approximations with |D| + O(log(1/eps)) labels per player at total variation eps, where |D| is a constant of the fixed game. The proof uses rationalizability to force posterior vectors to satisfy moment conditions and to require a positive-mass successor along a prescribed polynomial relation. The target pins the initial point of an orbit, and the number of required posterior atoms is finite exactly when the fixed universal counter machine halts on the input encoded in the target.</p><p><strong>Status.</strong> Version v1.0. Not yet peer reviewed. The main theorem in all its parts, the lemmas on one-stage elimination, posterior and successor constraints, the unique successor, the countable and finite constructions and the converse, and the propositions on public disclosure, the decision for each alphabet bound and the approximation, as well as the six-state example, are proved in the text; the proofs contain no computer-assisted step. Quoted and not proved: the existence of a fixed universal two-counter program whose halting set on inputs (n,0) is complete for the recursively enumerable sets under many-one reductions (Minsky 1961, 1967; Ivanov's thesis, 2014; Daviaud, Guillon and Merlet, 2017), on which the completeness and undecidability statements rest, while the equivalence between finite implementability and halting does not; the decidability of the first-order theory of the real field; and proper separation of convex sets. The proofs of the first version were checked again in two separate AI-assisted checks, one line by line and one that tried to construct counterexamples (finite experiments for nonhalting inputs, periodic programs, pooled and off-orbit types, exact elimination on the six-state example). Neither found a false theorem. They found that the completeness claim needed many-one completeness of the fixed program's halting set with sources that support it, that the converse of the posterior lemma needed support in the unit cube, and that the approximation uses |D| + O(log(1/eps)) labels; the text now corrects these, states one-stage elimination and the size of the fixed game, and writes out the arguments for public disclosure, the finite search, computability and the approximation; these added arguments, including the lemmas on one-stage elimination and on barycenters, were read line by line in a further separate AI-assisted check, which found no false step in them. A separately written program recomputed 668 quantities of the construction and found no disagreement. The programs and their saved outputs are at https://github.com/tatashbar/finite-private-implementation-undecidable, in the folder code/, whose README gives the command of each program and what it checks; the saved outputs are in code/outputs/.</p><p><strong>Limits.</strong> Exact implementation under interim partially correlated rationalizability with two players and conditionally independent signals only; nothing is shown for Nash equilibrium, ordinary interim correlated rationalizability or unrestricted correlated signals. The completeness and undecidability statements rest on the quoted universality fact. The fixed game is very large (about 1.3 x 10^29 payoff states for the universal program of Ivanov's thesis) and specified by rules, not by a printed table; the reduction is effective, not polynomial. No program can test the theorem: the programs check the construction on a three-instruction program that is not universal and compute no rationalizable sets. The checks share the limits of AI-assisted checking.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first version of the text were obtained mainly with Astra 6.2; Claude Fable 5.2 was used for the independent checks, for the corrections that came out of them and, under the same direction, to work out in full the arguments that the first version only outlined, including two lemmas added at that stage. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "information design",
+    "interim partially correlated rationalizability",
+    "conditionally independent signals",
+    "finite signal structures",
+    "undecidability",
+    "counter machines",
+    "supermodular games"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25110104",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25105734",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25109693",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25108379",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25108505",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0005-1098(00)00050-9",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.MFCS.2017.19",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.FSCD.2022.16",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00220-024-05229-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-3975(94)90229-1",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0304-3975(96)00080-1",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/1970290",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/ECTA19149",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0747-7171(10)80005-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/fmp.2018.3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2015.03.012",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1612.02647",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2607.21851",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2405.03035",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0"
+}

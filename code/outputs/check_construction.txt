@@ -1,0 +1,5 @@
+PASS successor relation on one small program: unique encoded successor along a halting orbit (zero clock after 2 steps) and a continuing orbit (16 distinct points); h vanishes on each step
+PASS reserve successors at five grid points, weight and correction bounds, per-axis interpolation identity, moments of the corrected reference law at four exponents, and the target moment pins
+PASS monotonicity in the rival bit at three test-coordinate cells and three fixed payoff values
+PASS six-state example: closed-form moments, the identities W = 1 + xy and h = (y - x/2)^2, successor funding, and the two test gains of the two-label hidden-bit design
+All checks passed. These are finite checks of the construction; they do not compute rationalizable sets and do not test the theorem.
